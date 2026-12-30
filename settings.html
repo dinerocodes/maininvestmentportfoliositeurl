@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=211dd949-33f5-41b2-a80e-1e238443483d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="hosting-provider" content="Netlify">
+  <meta name="netlify-deploy"
+    content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=211dd949-33f5-41b2-a80e-1e238443483d">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CryptoPilot Settings – appearance, trading defaults, notifications, API keys, sessions and account management.">
+  <title>Settings | CryptoPilot – AI Crypto Trading Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    // Applied before first paint so the page never flashes the wrong theme.
+    (function () {
+      const saved = localStorage.getItem("CryptoPilot-theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const isDark = saved ? saved === "dark" : prefersDark;
+      if (isDark) document.documentElement.classList.add("dark");
+
+      const sidebarState = localStorage.getItem("CryptoPilot-sidebar");
+      if (sidebarState === "collapsed") {
+        document.documentElement.classList.add("sidebar-collapsed");
+      }
+    })();
+  </script>
+  <link href="assets/css/index.css" rel="stylesheet">
+</head>
+
+<body class="bg-bg text-text font-sans antialiased">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:text-sm focus:font-semibold">
+    Skip
+    to main content
+  </a>
+  <!-- ═══════════════════════════════════════════════════════════════════
+     CryptoPilot — Sidebar (mobile drawer + desktop rail)
+
+     Shared by every page. The two navs below are generated from a single
+     definition, so a link added to one always exists in the other.
+     ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobile-sidebar-overlay"
+    class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 lg:hidden"
+    onclick="closeMobileSidebar()"></div>
+  <!-- Mobile Sidebar (drawer) -->
+  <aside id="mobile-sidebar"
+    class="fixed top-0 left-0 z-50 h-full w-[280px] bg-w1 shadow-2xl transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col"
+    aria-label="Mobile navigation">
+    <div class="h-16 flex items-center justify-between px-4 border-b border-border shrink-0">
+      <a class="flex items-center gap-2" href="/">
+        <img src="./assets/images/header-logo-7aod97.svg"alt width="32" height="32" class="w-9 h-9 object-contain flex-shrink-0">
+        <span class="text-lg font-bold tracking-tight whitespace-nowrap">
+          <span class="text-primary">Crypto</span>
+          <span class="text-warning">Pilot</span>
+        </span>
+      </a>
+      <button id="mobile-sidebar-close"
+        class="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:bg-primary/5 transition-colors"
+        onclick="closeMobileSidebar()" aria-label="Close navigation">
+        <i class="ph ph-x text-xl"></i>
+      </button>
+    </div>
+    <nav class="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
+      <p class="nav-section">Main</p>
+      <a class="mobile-nav-item flex items-center gap-3 px-4 py-3 rounded-xl" data-page="index" href="/">
+        <i class="ph ph-squares-four text-xl"></i>
+        <span class="font-medium">Dashboard</span>
+      </a>
+      <p class="nav-section">Markets</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-xl"></i>
+          <span class="font-medium flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="market-overview" href="/market-overview.html">
+            Market
+            Overview
+          </a>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="live-prices" href="/live-prices.html">Live Prices</a>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="trending-coins" href="/trending-coins.html">
+            Trending
+            Coins
+          </a>
+        </div>
+      </div>
+      <p class="nav-section">Account</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-xl"></i>
+          <span class="font-medium flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="user-profile" href="/user-profile.html">
+            User
+            Profile
+          </a>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="settings" href="/settings.html">Settings</a>
+          <a class="block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors"
+            data-page="security" href="/security.html">Security</a>
+            <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+              data-page='security' href='/wallet.html'>Wallet</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+  <!-- Desktop Sidebar -->
+  <aside id="sidebar"
+    class="fixed top-0 left-0 z-40 h-full w-64 bg-w1 border-r border-border hidden lg:flex flex-col transition-all duration-300"
+    aria-label="Main navigation">
+    <!-- Brand -->
+    <div class="h-16 flex items-center px-4 border-b border-border shrink-0">
+      <a class="flex items-center gap-2 min-w-0" href="/">
+        <img src="./assets/images/header-logo-7aod97.svg"alt width="36" height="36" class="w-9 h-9 object-contain flex-shrink-0">
+        <span class="nav-text leading-tight min-w-0">
+          <span class="brand-wordmark">CryptoPilot</span>
+          <span class="brand-tagline">Investment</span>
+        </span>
+      </a>
+    </div>
+    <!-- Navigation. min-h-0 is required: without it a flex child refuses to
+       shrink below its content height, so the nav overruns the footer
+       instead of scrolling. -->
+    <nav class="flex-1 min-h-0 overflow-y-auto py-3 px-3 space-y-1">
+      <p class="nav-section nav-text">Main</p>
+      <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="index" href="/">
+        <i class="ph ph-squares-four text-2xl flex-shrink-0"></i>
+        <span class="nav-text font-medium whitespace-nowrap">Dashboard</span>
+      </a>
+      <p class="nav-section nav-text">Markets</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="market-overview" href="/market-overview.html">
+            Market
+            Overview
+          </a>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="live-prices" href="/live-prices.html">Live Prices</a>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="trending-coins" href="/trending-coins.html">
+            Trending
+            Coins
+          </a>
+        </div>
+      </div>
+      <p class="nav-section nav-text">Account</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="user-profile" href="/user-profile.html">
+            User
+            Profile
+          </a>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="settings" href="/settings.html">Settings</a>
+          <a class="nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+            data-page="security" href="/security.html">Security</a>
+        </div>
+      </div>
+    </nav>
+    <!-- Footer — mini / collapsed state -->
+    <div class="sidebar-footer-mini px-3 py-4 flex flex-col items-center gap-3 border-t border-border-subtle shrink-0">
+      <a aria-label="Help and support"
+        class="w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-primary hover:bg-primary-soft transition-colors"
+        href="/help-center">
+        <i class="ph ph-question text-lg"></i>
+      </a>
+      <span class="text-[10px] font-medium text-faint">v1.0</span>
+    </div>
+    <!-- Footer — expanded state: a live portfolio snapshot, not decoration -->
+    <div class="sidebar-footer-full px-3 pb-3 pt-3 border-t border-border-subtle shrink-0">
+      <div class="w-full rounded-xl bg-primary-soft border border-transparent p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-primary">
+            Portfolio
+            Value
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-semibold text-bull uppercase tracking-wide">Live</span>
+          </span>
+        </div>
+        <p class="num text-[18px] font-bold text-heading mt-2 leading-none">
+          $47,823.56
+        </p>
+        <div class="flex items-center justify-between gap-2 mt-2.5">
+          <span class="chip-bull">
+            <i class="ph ph-trend-up text-[10px]"></i>2.65%
+          </span>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <header id="topbar" data-scrolled="false"
+    class="fixed top-0 right-0 z-30 h-16 bg-w1/85 backdrop-blur-xl border-b border-border-subtle left-0 lg:left-64 transition-all duration-300 data-[scrolled=true]:shadow-sm">
+    <div class="flex items-center justify-between h-full gap-2 px-4 lg:px-6">
+      <!-- Left: toggle + breadcrumb + search -->
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button id="sidebar-toggle" class="topbar-icon-btn flex w-10 h-10 flex-shrink-0" aria-label="Toggle sidebar">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+        <div class="topbar-divider hidden md:block mx-1"></div>
+        <!-- Global search -->
+        <div
+          class="topbar-search relative hidden xl:flex items-center w-64 2xl:w-80 h-10 px-3 ml-2 rounded-xl bg-subtle border border-transparent group">
+          <i
+            class="ph ph-magnifying-glass text-faint text-lg group-focus-within:text-primary transition-colors flex-shrink-0"></i>
+          <label for="topbar-search" class="sr-only">
+            Search markets, assets,
+            transactions
+          </label>
+          <input id="topbar-search" type="text" placeholder="Search markets, assets…"
+            class="flex-1 min-w-0 h-full bg-transparent px-2.5 text-sm text-text placeholder:text-faint focus:outline-none">
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
+      <!-- Right: actions -->
+      <div class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+        <!-- Quick action: Trade (primary CTA) -->
+        <!-- Theme -->
+        <button id="theme-toggle" class="topbar-icon-btn w-10 h-10" aria-label="Toggle dark mode">
+          <i id="theme-icon" class="ph ph-moon text-xl"></i>
+        </button>
+        <!-- Messages -->
+        <div class="relative hidden sm:block">
+          <button id="messages-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Messages"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-chat-circle-dots text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary text-[10px] font-bold leading-none text-white flex items-center justify-center">2</span>
+          </button>
+          <div id="messages-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Messages</h3>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class="flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors"
+                href="/messages?thread=sarah-chen">
+                <img src="./assets/images/user3.png" alt class="w-9 h-9 rounded-full object-cover flex-shrink-0">
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">
+                    Sarah
+                    Chen
+                  </span>
+                  <span class="block text-xs text-muted mt-0.5 truncate">
+                    Reviewed
+                    your ETH position — looks solid.
+                  </span>
+                  <span class="block text-[11px] text-faint mt-1">
+                    12 min
+                    ago
+                  </span>
+                </span>
+            </div>
+          </div>
+        </div>
+        <!-- Notifications -->
+        <div class="relative">
+          <button id="notifications-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Notifications"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-danger text-[10px] font-bold leading-none text-white flex items-center justify-center">3</span>
+          </button>
+          <div id="notifications-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Notifications</h3>
+              <button class="dash-link" data-notif-mark-all>
+                Mark all
+                read
+              </button>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class="flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors" >
+                <span class="dash-icon-chip flex-shrink-0">
+                  <i class="ph ph-robot"></i>
+                </span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">
+                    New
+                    AI signal
+                  </span>
+                  <span class="block text-xs text-muted mt-0.5">
+                    BUY ETH —
+                    87% confidence
+                  </span>
+                  <span class="block text-[11px] text-faint mt-1">
+                    2 min
+                    ago
+                  </span>
+                </span>
+              </a>
+              <a class="flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors" >
+                <span class="dash-icon-chip is-info flex-shrink-0">
+                  <i class="ph ph-check-circle"></i>
+                </span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">
+                    Order
+                    filled
+                  </span>
+                  <span class="block text-xs text-muted mt-0.5">
+                    Bought 0.25
+                    BTC at $67,420
+                  </span>
+                  <span class="block text-[11px] text-faint mt-1">
+                    25 min
+                    ago
+                  </span>
+                </span>
+              </a>
+              <a class="flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors">
+                <span class="dash-icon-chip is-warning flex-shrink-0">
+                  <i class="ph ph-warning"></i>
+                </span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">
+                    Price
+                    alert
+                  </span>
+                  <span class="block text-xs text-muted mt-0.5">
+                    SOL dropped
+                    below $140
+                  </span>
+                  <span class="block text-[11px] text-faint mt-1">
+                    1 hour
+                    ago
+                  </span>
+                </span>
+              </a>
+            </div>
+            <div class="p-3 border-t border-border">
+            </div>
+          </div>
+        </div>
+        <div class="topbar-divider mx-1.5 hidden sm:block"></div>
+        <!-- Profile -->
+        <div class="relative">
+          <button id="profile-btn"
+            class="flex items-center gap-2 sm:gap-2.5 h-11 pl-1 pr-2 sm:pr-2.5 rounded-xl hover:bg-primary/5 transition-colors"
+            aria-haspopup="true" aria-expanded="false">
+            <span class="hidden lg:block text-left leading-tight">
+              <span class="block text-sm font-semibold text-heading">
+                Alex
+                Mercer
+              </span>
+              <span class="block text-[11px] text-muted">Pro Investor</span>
+            </span>
+            <i class="ph ph-caret-down text-faint hidden sm:block text-sm"></i>
+          </button>
+          <div id="profile-dropdown"
+            class="dropdown-menu fixed right-2 top-16 w-64 sm:absolute sm:right-0 sm:top-full sm:mt-3 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border">
+              <div class="flex items-center gap-3">
+                <span class="min-w-0">
+                  <span class="block font-semibold text-heading text-sm">
+                    Alex
+                    Mercer
+                  </span>
+                  <span class="block text-xs text-muted truncate">alex@cryptopilot.io</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border-subtle">
+                <span class="text-[11px] text-muted">Portfolio</span>
+                <span class="num text-[13px] font-semibold text-heading">$47,823.56</span>
+              </div>
+            </div>
+            <div class="p-2">
+              <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors"
+                href="/user-profile.html">
+                <i class="ph ph-user-circle text-lg"></i>
+                <span class="text-sm">My Profile</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors"
+                href="/wallet.html">
+                <i class="ph ph-wallet text-lg"></i>
+                <span class="text-sm">
+                  My
+                  Wallet
+                </span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors"
+                href="/security.html">
+                <i class="ph ph-shield-check text-lg"></i>
+                <span class="text-sm">Security</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors"
+                href="/settings.html">
+                <i class="ph ph-gear text-lg"></i>
+                <span class="text-sm">Settings</span>
+              </a>
+            </div>
+            <div class="p-2 border-t border-border">
+              <button
+                class="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-danger hover:bg-danger-soft transition-colors"
+                data-logout>
+                <i class="ph ph-sign-out text-lg"></i>
+                <span class="text-sm">Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ══ Modal — Confirm logout ═══════════════════════════════════════
+     Part of the topbar partial so every page carrying the profile menu
+     also carries its confirmation. -->
+  <div class="pp-modal" id="logout-modal" data-modal role="dialog" aria-modal="true"
+    aria-labelledby="logout-modal-title">
+    <div class="pp-modal-box max-w-sm">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="logout-modal-title" class="text-[15px] font-semibold text-heading">
+          Sign out
+        </h2>
+        <button class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5">
+        <p class="text-[13.5px] text-text leading-relaxed">
+          Sign out of CryptoPilot on this device? Your theme and layout
+          preferences are kept.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button class="btn-ghost" data-modal-close>Stay signed in</button>
+        <a class="btn-danger" data-confirm-logout href="/login.html">
+          <i class="ph ph-sign-out text-base"></i>
+          Sign out
+        </a>
+      </div>
+    </div>
+  </div>
+  <main id="main-content" class="pt-16 ml-0 lg:ml-64 transition-all duration-300">
+    <div class="p-3 lg:p-5 space-y-4">
+      <!-- ══ Page heading ══════════════════════════════════════════ -->
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-heading tracking-tight">
+            Settings
+          </h1>
+          <p class="text-[13px] text-muted mt-1">
+            Appearance, trading defaults, notifications and account
+            management
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn-ghost">
+            <i class="ph ph-arrow-counter-clockwise text-base"></i>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+          <button class="btn-primary">
+            <i class="ph ph-check text-base"></i>
+            Save changes
+          </button>
+        </div>
+      </div>
+      <!-- ══ Row 1 — Appearance + Localisation ════════════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <section class="col-span-12 xl:col-span-7 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start gap-2.5 mb-4">
+            <span class="dash-icon-chip">
+              <i class="ph ph-palette"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">Appearance</h2>
+              <p class="dash-subtitle">How the dashboard looks</p>
+            </div>
+          </div>
+          <span class="field-label">Theme</span>
+          <!-- Radio group as cards. `data-theme-choice` is read by the
+                 settings module, which delegates to the same theme store
+                 the topbar toggle uses so the two never disagree. -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Theme" data-theme-group>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-theme-choice="light">
+              <span class="flex items-center gap-2">
+                <i class="ph ph-sun text-base text-warning"></i>
+                <span class="choice-title">Light</span>
+              </span>
+              <span class="choice-desc">Bright surfaces, dark text</span>
+            </button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-theme-choice="dark">
+              <span class="flex items-center gap-2">
+                <i class="ph ph-moon text-base text-primary"></i>
+                <span class="choice-title">Dark</span>
+              </span>
+              <span class="choice-desc">Easier on the eyes at night</span>
+            </button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-theme-choice="system">
+              <span class="flex items-center gap-2">
+                <i class="ph ph-desktop text-base text-muted"></i>
+                <span class="choice-title">System</span>
+              </span>
+              <span class="choice-desc">Follow your OS setting</span>
+            </button>
+          </div>
+          <dl class="mt-auto pt-4 space-y-0">
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Compact tables
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Tighter row spacing across market and order tables
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="false"
+                aria-label="Use compact table spacing"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Collapse sidebar by default
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Start each session with the navigation rail collapsed
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="false"
+                aria-label="Collapse the sidebar by default"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Chart animations
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Animate charts when they first render
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true"
+                aria-label="Animate charts on first render"></button>
+            </div>
+          </dl>
+        </section>
+        <section class="col-span-12 xl:col-span-5 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start gap-2.5 mb-4">
+            <span class="dash-icon-chip is-info">
+              <i class="ph ph-globe"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">Localisation</h2>
+              <p class="dash-subtitle">Language, currency and formats</p>
+            </div>
+          </div>
+          <div class="space-y-4 flex-1">
+            <div>
+              <label class="field-label" for="st-lang">Language</label>
+              <select id="st-lang" class="field">
+                <option selected>English (US)</option>
+                <option>English (UK)</option>
+                <option>Deutsch</option>
+                <option>Español</option>
+                <option>日本語</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-currency">
+                Display
+                currency
+              </label>
+              <select id="st-currency" class="field">
+                <option selected>USD — US Dollar</option>
+                <option>EUR — Euro</option>
+                <option>GBP — Pound Sterling</option>
+                <option>JPY — Japanese Yen</option>
+              </select>
+              <span class="field-hint">
+                Balances are converted for display only
+              </span>
+            </div>
+            <div>
+              <label class="field-label" for="st-tz">Time zone</label>
+              <select id="st-tz" class="field">
+                <option selected>UTC−08:00 · Pacific</option>
+                <option>UTC±00:00 · Coordinated Universal Time</option>
+                <option>UTC+01:00 · Central European</option>
+                <option>UTC+08:00 · Singapore</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-numfmt">
+                Number
+                format
+              </label>
+              <select id="st-numfmt" class="field">
+                <option selected>1,234.56</option>
+                <option>1.234,56</option>
+                <option>1 234,56</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- ══ Row 2 — Trading + Notifications ══════════════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <section class="col-span-12 xl:col-span-6 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start gap-2.5 mb-4">
+            <span class="dash-icon-chip">
+              <i class="ph ph-sliders-horizontal"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">Trading Defaults</h2>
+              <p class="dash-subtitle">Applied to every new order</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="st-ordertype">
+                Default order
+                type
+              </label>
+              <select id="st-ordertype" class="field">
+                <option selected>Limit</option>
+                <option>Market</option>
+                <option>Stop limit</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-slippage">
+                Max
+                slippage
+              </label>
+              <select id="st-slippage" class="field">
+                <option>0.1%</option>
+                <option selected>0.5%</option>
+                <option>1.0%</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-maxpos">
+                Max position
+                size
+              </label>
+              <input id="st-maxpos" type="text" inputmode="decimal" class="field num" value="10,000.00">
+              <span class="field-hint">
+                Hard cap per single position,
+                USD
+              </span>
+            </div>
+            <div>
+              <label class="field-label" for="st-leverage">
+                Default
+                leverage
+              </label>
+              <select id="st-leverage" class="field">
+                <option selected>1× — no leverage</option>
+                <option>2×</option>
+                <option>5×</option>
+                <option>10×</option>
+              </select>
+            </div>
+          </div>
+          <dl class="mt-auto pt-4 space-y-0">
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Confirm before submit
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Show a review step for every order
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true"
+                aria-label="Confirm before submitting an order"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  AI signal auto-execute
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Place orders from high-confidence signals automatically
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="false"
+                aria-label="Automatically execute AI signals"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Post-only limit orders
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Reject any limit order that would take liquidity
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="false"
+                aria-label="Post-only limit orders"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Reduce-only on close
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Prevent closing orders from opening a reverse position
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true"
+                aria-label="Reduce-only on close"></button>
+            </div>
+          </dl>
+        </section>
+        <section class="col-span-12 xl:col-span-6 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start gap-2.5 mb-4">
+            <span class="dash-icon-chip is-warning">
+              <i class="ph ph-bell"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">Notifications</h2>
+              <p class="dash-subtitle">What reaches you, and where</p>
+            </div>
+          </div>
+          <dl class="space-y-0 flex-1">
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Price alerts
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  When a watchlist asset crosses your threshold
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true" aria-label="Price alerts"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Order fills
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Every execution, partial or complete
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true"
+                aria-label="Order fill notifications"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  AI signals
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  New high-confidence signals only
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="true"
+                aria-label="AI signal notifications"></button>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Security events
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Sign-ins, key changes and withdrawals · cannot be disabled
+                </dd>
+              </div>
+              <span class="cp-pill cp-pill-done">Always on</span>
+            </div>
+            <div class="set-row">
+              <div class="min-w-0">
+                <dt class="text-[12.5px] font-semibold text-heading">
+                  Product updates
+                </dt>
+                <dd class="text-[11.5px] text-muted mt-0.5">
+                  Release notes and new features
+                </dd>
+              </div>
+              <button class="cp-dense-toggle" role="switch" aria-checked="false"
+                aria-label="Product update notifications"></button>
+            </div>
+          </dl>
+          <div class="mt-auto pt-4">
+            <span class="field-label">Delivery channels</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">
+                <i class="ph ph-envelope-simple text-[11px] mr-1"></i>
+                Email
+              </span>
+              <span class="tag-pill">
+                <i class="ph ph-device-mobile text-[11px] mr-1"></i>
+                Push
+              </span>
+              <span class="tag-pill">
+                <i class="ph ph-bell text-[11px] mr-1"></i>
+                In-app
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- ══ Row 3 — API keys ═════════════════════════════════════ -->
+      <section class="dash-panel overflow-hidden contain-paint">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-border-subtle">
+          <div class="flex items-center gap-2.5">
+            <span class="dash-icon-chip">
+              <i class="ph ph-key"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">API Keys</h2>
+              <p class="dash-subtitle">
+                Programmatic access to your
+                account
+              </p>
+            </div>
+          </div>
+          <button class="btn-ghost">
+            <i class="ph ph-plus text-base"></i>
+            Create key
+          </button>
+        </div>
+        <div class="overflow-x-auto whitespace-nowrap">
+          <table class="cp-table min-w-[860px]">
+            <caption class="sr-only">
+              API keys with label, permissions, creation date, last use and
+              status
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Label</th>
+                <th scope="col">Key</th>
+                <th scope="col">Permissions</th>
+                <th scope="col">Created</th>
+                <th scope="col">Last used</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="coin-name">Portfolio tracker</td>
+                <td class="num text-[12px] text-muted">cp_live_••••4f2a</td>
+                <td>
+                  <span class="tag-pill">Read only</span>
+                </td>
+                <td class="text-[12.5px] text-text">20 Jul 2026</td>
+                <td class="text-[12.5px] text-text">2 hours ago</td>
+                <td>
+                  <span class="cp-pill cp-pill-done">Active</span>
+                </td>
+                <td class="text-right">
+                  <button class="btn-ghost">Revoke</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="coin-name">Trading bot</td>
+                <td class="num text-[12px] text-muted">cp_live_••••9c17</td>
+                <td>
+                  <span class="tag-pill">Read + trade</span>
+                </td>
+                <td class="text-[12.5px] text-text">14 Mar 2026</td>
+                <td class="text-[12.5px] text-text">18 minutes ago</td>
+                <td>
+                  <span class="cp-pill cp-pill-done">Active</span>
+                </td>
+                <td class="text-right">
+                  <button class="btn-ghost">Revoke</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="coin-name">Tax export</td>
+                <td class="num text-[12px] text-muted">cp_live_••••b8e3</td>
+                <td>
+                  <span class="tag-pill">Read only</span>
+                </td>
+                <td class="text-[12.5px] text-text">02 Jan 2026</td>
+                <td class="text-[12.5px] text-text">6 months ago</td>
+                <td>
+                  <span class="cp-pill cp-pill-pending">Idle</span>
+                </td>
+                <td class="text-right">
+                  <button class="btn-ghost">Revoke</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="coin-name">Legacy integration</td>
+                <td class="num text-[12px] text-muted">cp_live_••••2d55</td>
+                <td>
+                  <span class="tag-pill">Read + trade</span>
+                </td>
+                <td class="text-[12.5px] text-text">08 Nov 2025</td>
+                <td class="text-[12.5px] text-text">—</td>
+                <td>
+                  <span class="cp-pill cp-pill-failed">Revoked</span>
+                </td>
+                <td class="text-right">
+                  <button class="btn-ghost" disabled>Revoke</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 md:px-5 py-4 border-t border-border-subtle">
+          <p class="text-[12.5px] text-text leading-relaxed">
+            Keys with trade permission can place and cancel orders but can
+            never withdraw funds — withdrawals always require the allowlist
+            and two-factor confirmation. The tax export key has been idle
+            for
+            six months and can safely be revoked.
+          </p>
+        </div>
+      </section>
+      <!-- ══ Row 4 — Sessions + Danger zone ═══════════════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <section class="col-span-12 xl:col-span-7 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div class="flex items-start gap-2.5">
+              <span class="dash-icon-chip is-info">
+                <i class="ph ph-devices"></i>
+              </span>
+              <div>
+                <h2 class="dash-title">Active Sessions</h2>
+                <p class="dash-subtitle">
+                  Devices signed into this
+                  account
+                </p>
+              </div>
+            </div>
+            <button class="btn-ghost">Sign out all</button>
+          </div>
+          <ul class="space-y-3 flex-1">
+            <li class="insight">
+              <span class="insight-icon bg-bull-soft text-bull">
+                <i class="ph ph-desktop"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[12.5px] font-semibold text-heading">
+                    Chrome on macOS
+                  </p>
+                  <span class="cp-pill cp-pill-done">This device</span>
+                </div>
+                <p class="text-[11.5px] text-muted leading-relaxed mt-0.5">
+                  San Francisco, US · 192.168.1.44 · active now
+                </p>
+              </div>
+            </li>
+            <li class="insight">
+              <span class="insight-icon bg-info-soft text-info">
+                <i class="ph ph-device-mobile"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[12.5px] font-semibold text-heading">
+                    CryptoPilot iOS
+                  </p>
+                  <button class="btn-ghost">Sign out</button>
+                </div>
+                <p class="text-[11.5px] text-muted leading-relaxed mt-0.5">
+                  San Francisco, US · last active 3 hours ago
+                </p>
+              </div>
+            </li>
+            <li class="insight">
+              <span class="insight-icon bg-warning-soft text-warning">
+                <i class="ph ph-warning"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[12.5px] font-semibold text-heading">
+                    Firefox on Windows
+                  </p>
+                  <button class="btn-ghost">Sign out</button>
+                </div>
+                <p class="text-[11.5px] text-muted leading-relaxed mt-0.5">
+                  Frankfurt, DE · last active 2 days ago · unrecognised
+                  location
+                </p>
+              </div>
+            </li>
+          </ul>
+          <dl class="mt-auto pt-3 border-t border-border-subtle">
+            <div class="stat-row">
+              <dt>Active sessions</dt>
+              <dd>3 devices</dd>
+            </div>
+            <div class="stat-row">
+              <dt>Session timeout</dt>
+              <dd>30 days</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="col-span-12 xl:col-span-5 danger-zone p-4 md:p-5 flex flex-col">
+          <div class="flex items-start gap-2.5 mb-4">
+            <span class="dash-icon-chip is-danger">
+              <i class="ph ph-warning-octagon"></i>
+            </span>
+            <div>
+              <h2 class="dash-title">Danger Zone</h2>
+              <p class="dash-subtitle">These actions cannot be undone</p>
+            </div>
+          </div>
+          <ul class="space-y-4 flex-1">
+            <li>
+              <p class="text-[12.5px] font-semibold text-heading">
+                Export account data
+              </p>
+              <p class="text-[11.5px] text-muted leading-relaxed mt-0.5 mb-2">
+                Download every trade, transfer and setting as CSV. Delivered
+                by email within 24 hours.
+              </p>
+              <button class="btn-ghost">
+                <i class="ph ph-download-simple text-base"></i>
+                Request export
+              </button>
+            </li>
+            <li>
+              <p class="text-[12.5px] font-semibold text-heading">
+                Disable account
+              </p>
+              <p class="text-[11.5px] text-muted leading-relaxed mt-0.5 mb-2">
+                Suspends trading and API access. Balances stay intact and
+                you
+                can reactivate at any time.
+              </p>
+              <button class="btn-danger">
+                <i class="ph ph-pause text-base"></i>
+                Disable account
+              </button>
+            </li>
+            <li>
+              <p class="text-[12.5px] font-semibold text-heading">
+                Delete account
+              </p>
+              <p class="text-[11.5px] text-muted leading-relaxed mt-0.5 mb-2">
+                Permanently removes your account and history. Withdraw all
+                balances first — funds cannot be recovered afterwards.
+              </p>
+              <button class="btn-danger">
+                <i class="ph ph-trash text-base"></i>
+                Delete account
+              </button>
+            </li>
+          </ul>
+          <p class="mt-auto pt-3 border-t border-border-subtle text-[11.5px] text-muted leading-relaxed">
+            Deletion requires two-factor confirmation and a 48-hour cooling
+            period before it takes effect.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script defer src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=211dd949-33f5-41b2-a80e-1e238443483d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="hosting-provider" content="Netlify">
+  <meta name="netlify-deploy"
+    content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=211dd949-33f5-41b2-a80e-1e238443483d">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CryptoPilot Wallet – balances across hot, cold and exchange wallets with deposit, withdraw and transfer flows." />
+  <title>Wallet | CryptoPilot – AI Crypto Trading Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    // Applied before first paint so the page never flashes the wrong theme.
+    (function () {
+      const saved = localStorage.getItem("CryptoPilot-theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const isDark = saved ? saved === "dark" : prefersDark;
+      if (isDark) document.documentElement.classList.add("dark");
+
+      const sidebarState = localStorage.getItem("CryptoPilot-sidebar");
+      if (sidebarState === "collapsed") {
+        document.documentElement.classList.add("sidebar-collapsed");
+      }
+    })();
+  </script>
+  <link href="assets/css/index.css" rel="stylesheet">
+</head>
+
+<body class="bg-bg text-text font-sans antialiased">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:text-sm focus:font-semibold">Skip
+    to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+     CryptoPilot — Sidebar (mobile drawer + desktop rail)
+
+     Shared by every page. The two navs below are generated from a single
+     definition, so a link added to one always exists in the other.
+     ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobile-sidebar-overlay"
+    class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 lg:hidden"
+    onclick="closeMobileSidebar()"></div>
+
+  <!-- Mobile Sidebar (drawer) -->
+  <aside id="mobile-sidebar"
+    class="fixed top-0 left-0 z-50 h-full w-[280px] bg-w1 shadow-2xl transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col"
+    aria-label="Mobile navigation">
+    <div class="h-16 flex items-center justify-between px-4 border-b border-border shrink-0">
+      <a class='flex items-center gap-2' href='/'>
+        <img src="./assets/images/header-logo-7aod97.svg"alt="" width="32" height="32"
+          class="w-9 h-9 object-contain flex-shrink-0" />
+        <span class="text-lg font-bold tracking-tight whitespace-nowrap">
+          <span class="text-primary">Crypto</span><span class="text-warning">Pilot</span>
+        </span>
+      </a>
+      <button id="mobile-sidebar-close"
+        class="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:bg-primary/5 transition-colors"
+        onclick="closeMobileSidebar()" aria-label="Close navigation">
+        <i class="ph ph-x text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
+      <p class="nav-section">Main</p>
+      <a class='mobile-nav-item flex items-center gap-3 px-4 py-3 rounded-xl' data-page='index' href='/'>
+        <i class="ph ph-squares-four text-xl"></i>
+        <span class="font-medium">Dashboard</span>
+      </a>
+      <p class="nav-section">Markets</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-xl"></i>
+          <span class="font-medium flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='market-overview' href='/market-overview.html'>Market Overview</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='live-prices' href='/live-prices.html'>Live Prices</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='trending-coins' href='/trending-coins.html'>Trending Coins</a>
+        </div>
+      </div>
+
+
+      <p class="nav-section">Account</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-xl"></i>
+          <span class="font-medium flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='user-profile' href='/user-profile.html'>User Profile</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='settings' href='/settings.html'>Settings</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='security' href='/security.html'>Security</a>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+
+  <!-- Desktop Sidebar -->
+  <aside id="sidebar"
+    class="fixed top-0 left-0 z-40 h-full w-64 bg-w1 border-r border-border hidden lg:flex flex-col transition-all duration-300"
+    aria-label="Main navigation">
+    <!-- Brand -->
+    <div class="h-16 flex items-center px-4 border-b border-border shrink-0">
+      <a class='flex items-center gap-2 min-w-0' href='/'>
+        <img src="./assets/images/header-logo-7aod97.svg"alt="" width="36" height="36"
+          class="w-9 h-9 object-contain flex-shrink-0" />
+        <span class="nav-text leading-tight min-w-0">
+          <span class="brand-wordmark">CryptoPilot</span>
+          <span class="brand-tagline">Investment</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Navigation. min-h-0 is required: without it a flex child refuses to
+       shrink below its content height, so the nav overruns the footer
+       instead of scrolling. -->
+    <nav class="flex-1 min-h-0 overflow-y-auto py-3 px-3 space-y-1">
+      <p class="nav-section nav-text">Main</p>
+      <a class='nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl' data-page='index' href='/'>
+        <i class="ph ph-squares-four text-2xl flex-shrink-0"></i>
+        <span class="nav-text font-medium whitespace-nowrap">Dashboard</span>
+      </a>
+      <p class="nav-section nav-text">Markets</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='market-overview' href='/market-overview.html'>Market Overview</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='live-prices' href='/live-prices.html'>Live Prices</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='trending-coins' href='/trending-coins.html'>Trending Coins</a>
+        </div>
+      </div>
+
+      <p class="nav-section nav-text">Account</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='user-profile' href='/user-profile.html'>User Profile</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='settings' href='/settings.html'>Settings</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='security' href='/security.html'>Security</a>
+            <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+              data-page='security' href='/wallet.html'>Wallet</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Footer — mini / collapsed state -->
+    <div class="sidebar-footer-mini px-3 py-4 flex flex-col items-center gap-3 border-t border-border-subtle shrink-0">
+      <a aria-label='Help and support'
+        class='w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+        href='/help-center'>
+        <i class="ph ph-question text-lg"></i>
+      </a>
+      <span class="text-[10px] font-medium text-faint">v1.0</span>
+    </div>
+
+    <!-- Footer — expanded state: a live portfolio snapshot, not decoration -->
+    <div class="sidebar-footer-full px-3 pb-3 pt-3 border-t border-border-subtle shrink-0">
+      <div class="w-full rounded-xl bg-primary-soft border border-transparent p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-primary">Portfolio Value</span>
+          <span class="flex items-center gap-1.5">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-semibold text-bull uppercase tracking-wide">Live</span>
+          </span>
+        </div>
+        <p class="num text-[18px] font-bold text-heading mt-2 leading-none">
+          $50,000.93
+        </p>
+        <div class="flex items-center justify-between gap-2 mt-2.5">
+          <span class="chip-bull"><i class="ph ph-trend-up text-[10px]"></i>2.65%</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header id="topbar" data-scrolled="false"
+    class="fixed top-0 right-0 z-30 h-16 bg-w1/85 backdrop-blur-xl border-b border-border-subtle left-0 lg:left-64 transition-all duration-300 data-[scrolled=true]:shadow-sm">
+    <div class="flex items-center justify-between h-full gap-2 px-4 lg:px-6">
+      <!-- Left: toggle + breadcrumb + search -->
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button id="sidebar-toggle" class="topbar-icon-btn flex w-10 h-10 flex-shrink-0" aria-label="Toggle sidebar">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+
+        <div class="topbar-divider hidden md:block mx-1"></div>
+
+        <!-- Global search -->
+        <div
+          class="topbar-search relative hidden xl:flex items-center w-64 2xl:w-80 h-10 px-3 ml-2 rounded-xl bg-subtle border border-transparent group">
+          <i
+            class="ph ph-magnifying-glass text-faint text-lg group-focus-within:text-primary transition-colors flex-shrink-0"></i>
+          <label for="topbar-search" class="sr-only">Search markets, assets, transactions</label>
+          <input id="topbar-search" type="text" placeholder="Search markets, assets…"
+            class="flex-1 min-w-0 h-full bg-transparent px-2.5 text-sm text-text placeholder:text-faint focus:outline-none" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
+
+      <!-- Right: actions -->
+      <div class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+        <!-- Quick action: Trade (primary CTA) -->
+
+
+
+        <!-- Theme -->
+        <button id="theme-toggle" class="topbar-icon-btn w-10 h-10" aria-label="Toggle dark mode">
+          <i id="theme-icon" class="ph ph-moon text-xl"></i>
+        </button>
+
+        <!-- Messages -->
+        <div class="relative hidden sm:block">
+          <button id="messages-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Messages"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-chat-circle-dots text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary text-[10px] font-bold leading-none text-white flex items-center justify-center">2</span>
+          </button>
+
+          <div id="messages-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Messages</h3>
+              <a class='dash-link' href='/messages'>Open inbox</a>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/messages?thread=sarah-chen'>
+                <img src="./assets/images/user3.png" alt="" class="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Sarah Chen</span>
+                  <span class="block text-xs text-muted mt-0.5 truncate">Reviewed your ETH position — looks
+                    solid.</span>
+                  <span class="block text-[11px] text-faint mt-1">12 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/messages?thread=support-team'>
+                <img src="./assets/images/user5.png" alt="" class="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Support Team</span>
+                  <span class="block text-xs text-muted mt-0.5 truncate">Your withdrawal has been approved.</span>
+                  <span class="block text-[11px] text-faint mt-1">1 hour ago</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="relative">
+          <button id="notifications-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Notifications"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-danger text-[10px] font-bold leading-none text-white flex items-center justify-center">3</span>
+          </button>
+
+          <div id="notifications-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Notifications</h3>
+              <button class="dash-link" data-notif-mark-all>Mark all read</button>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'>
+                <span class="dash-icon-chip flex-shrink-0"><i class="ph ph-robot"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">New AI signal</span>
+                  <span class="block text-xs text-muted mt-0.5">BUY ETH — 87% confidence</span>
+                  <span class="block text-[11px] text-faint mt-1">2 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'>
+                <span class="dash-icon-chip is-info flex-shrink-0"><i class="ph ph-check-circle"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Order filled</span>
+                  <span class="block text-xs text-muted mt-0.5">Bought 0.25 BTC at $67,420</span>
+                  <span class="block text-[11px] text-faint mt-1">25 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/market-overview.html'>
+                <span class="dash-icon-chip is-warning flex-shrink-0"><i class="ph ph-warning"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Price alert</span>
+                  <span class="block text-xs text-muted mt-0.5">SOL dropped below $140</span>
+                  <span class="block text-[11px] text-faint mt-1">1 hour ago</span>
+                </span>
+              </a>
+            </div>
+            <div class="p-3 border-t border-border">
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-divider mx-1.5 hidden sm:block"></div>
+
+        <!-- Profile -->
+        <div class="relative">
+          <button id="profile-btn"
+            class="flex items-center gap-2 sm:gap-2.5 h-11 pl-1 pr-2 sm:pr-2.5 rounded-xl hover:bg-primary/5 transition-colors"
+            aria-haspopup="true" aria-expanded="false">
+            <span class="hidden lg:block text-left leading-tight">
+              <span class="block text-sm font-semibold text-heading">Alex Mercer</span>
+              <span class="block text-[11px] text-muted">Pro Investor</span>
+            </span>
+            <i class="ph ph-caret-down text-faint hidden sm:block text-sm"></i>
+          </button>
+
+          <div id="profile-dropdown"
+            class="dropdown-menu fixed right-2 top-16 w-64 sm:absolute sm:right-0 sm:top-full sm:mt-3 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border">
+              <div class="flex items-center gap-3">
+
+                <span class="min-w-0">
+                  <span class="block font-semibold text-heading text-sm">Alex Mercer</span>
+                  <span class="block text-xs text-muted truncate">alex@cryptopilot.io</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border-subtle">
+                <span class="text-[11px] text-muted">Investment</span>
+                <span class="num text-[13px] font-semibold text-heading">$500.93</span>
+              </div>
+            </div>
+            <div class="p-2">
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/user-profile.html'>
+                <i class="ph ph-user-circle text-lg"></i><span class="text-sm">My Profile</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/wallet.html'>
+                <i class="ph ph-wallet text-lg"></i><span class="text-sm">My Wallet</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/security.html'>
+                <i class="ph ph-shield-check text-lg"></i><span class="text-sm">Security</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/settings.html'>
+                <i class="ph ph-gear text-lg"></i><span class="text-sm">Settings</span>
+              </a>
+            </div>
+            <div class="p-2 border-t border-border">
+              <button
+                class="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-danger hover:bg-danger-soft transition-colors"
+                data-logout>
+                <i class="ph ph-sign-out text-lg"></i><span class="text-sm">Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ Modal — Confirm logout ═══════════════════════════════════════
+     Part of the topbar partial so every page carrying the profile menu
+     also carries its confirmation. -->
+  <div class="pp-modal" id="logout-modal" data-modal role="dialog" aria-modal="true"
+    aria-labelledby="logout-modal-title">
+    <div class="pp-modal-box max-w-sm">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="logout-modal-title" class="text-[15px] font-semibold text-heading">
+          Sign out
+        </h2>
+        <button class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5">
+        <p class="text-[13.5px] text-text leading-relaxed">
+          Sign out of CryptoPilot on this device? Your theme and layout preferences are kept.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button class="btn-ghost" data-modal-close>Stay signed in</button>
+        <a class='btn-danger' data-confirm-logout href='/login.html'>
+          <i class="ph ph-sign-out text-base"></i>
+          Sign out
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <main id="main-content" class="pt-16 ml-0 lg:ml-64 transition-all duration-300">
+    <div class="p-3 lg:p-5 space-y-4">
+      <!-- ══ Page heading ══════════════════════════════════════════ -->
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-heading tracking-tight">
+            Wallet
+          </h1>
+          <p class="text-[13px] text-muted mt-1">
+            <span class="num font-semibold text-heading">3</span> wallets · total balance
+            <span class="num font-semibold text-heading">$500.93</span> including
+            <span class="num font-semibold text-heading">$0.00</span> cash
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="btn-ghost" data-modal-target="transfer-modal">
+            <i class="ph ph-arrows-left-right text-base"></i>
+            <span class="hidden sm:inline">Transfer</span>
+          </button>
+          <button class="btn-ghost" data-modal-target="withdraw-modal">
+            <i class="ph ph-arrow-up-right text-base"></i>
+            <span class="hidden sm:inline">Withdraw</span>
+          </button>
+          <button class="btn-primary" data-modal-target="deposit-modal">
+            <i class="ph ph-arrow-down-left text-base"></i>
+            <span>Deposit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ Row 1 — Balance summary ══════════════════════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <!-- Total balance + flow chart -->
+        <section class="col-span-12 xl:col-span-8 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="hero-label">Total Wallet Balance</p>
+              <p class="hero-value mt-1.5">$500.93</p>
+              <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                <span class="chip-bull"><i class="ph ph-trend-up text-[11px]"></i>+$1,234.78</span>
+                <span class="text-[11px] text-faint">24h ·</span>
+                <span class="num text-[11px] text-muted">
+                  <span class="font-semibold text-heading">$50,000.93</span> available cash
+                </span>
+              </div>
+            </div>
+
+            <div class="seg" role="group" aria-label="Chart range" data-wl-range>
+              <button class="seg-item" data-range="1W">1W</button>
+              <button class="seg-item is-active" data-range="1M">1M</button>
+              <button class="seg-item" data-range="3M">3M</button>
+              <button class="seg-item" data-range="1Y">1Y</button>
+            </div>
+          </div>
+
+          <div id="wl-flow" class="h-[343px] w-full min-w-0 overflow-hidden mt-3" data-chart role="img"
+            aria-label="Deposits versus withdrawals over the past month, with deposits consistently higher"></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 mt-auto border-t border-border-subtle">
+            <div>
+              <p class="text-[11px] text-muted">Deposits (30d)</p>
+              <p class="num text-[15px] font-semibold txt-bull mt-1">
+                +$0.00.00
+              </p>
+            </div>
+            <!-- <div>
+              <p class="text-[11px] text-muted">Withdrawals (30d)</p>
+              <p class="num text-[15px] font-semibold txt-bear mt-1">
+                −$0.00.00
+              </p>
+            </div> -->
+            <div>
+              <p class="text-[11px] text-muted">Net flow</p>
+              <p class="num text-[15px] font-semibold txt-bull mt-1">
+                +$0.00
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] text-muted">Pending</p>
+              <p class="num text-[15px] font-semibold text-heading mt-1">
+                $0.00
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wallets -->
+        <section class="col-span-12 xl:col-span-4 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="dash-icon-chip"><i class="ph ph-wallet"></i></span>
+              <div>
+                <h2 class="dash-title">My Wallets</h2>
+                <p class="dash-subtitle">Balance by location</p>
+              </div>
+            </div>
+            <button class="dash-link">+ Add</button>
+          </div>
+
+          <div class="mt-4 space-y-3 flex-1">
+            <article class="wallet-card is-primary">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="dash-icon-chip"><i class="ph ph-lightning"></i></span>
+                  <div>
+                    <p class="text-[13px] font-semibold text-heading">
+                      Hot Wallet
+                    </p>
+                    <p class="text-[11px] text-faint">Trading balance</p>
+                  </div>
+                </div>
+                <span class="cp-pill cp-pill-done">Primary</span>
+              </div>
+              <p class="num text-[19px] font-bold text-heading leading-none">
+                $28,420.16
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted">56.6% of total</span>
+                <span class="chip-bull">+2.1%</span>
+              </div>
+            </article>
+
+            <article class="wallet-card">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="dash-icon-chip is-info"><i class="ph ph-snowflake"></i></span>
+                  <div>
+                    <p class="text-[13px] font-semibold text-heading">
+                      Cold Storage
+                    </p>
+                    <p class="text-[11px] text-faint">Hardware wallet</p>
+                  </div>
+                </div>
+                <span class="net-badge"><i class="ph ph-lock-key text-[10px]"></i>Secured</span>
+              </div>
+              <p class="num text-[19px] font-bold text-heading leading-none">
+                $19,403.40
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted">38.6% of total</span>
+                <span class="chip-bull">+3.4%</span>
+              </div>
+            </article>
+
+            <article class="wallet-card">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="dash-icon-chip is-warning"><i class="ph ph-bank"></i></span>
+                  <div>
+                    <p class="text-[13px] font-semibold text-heading">
+                      Cash Balance
+                    </p>
+                    <p class="text-[11px] text-faint">Fiat · USD</p>
+                  </div>
+                </div>
+              </div>
+              <p class="num text-[19px] font-bold text-heading leading-none">
+                $2,415.30
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted">4.8% of total</span>
+                <span class="text-[11px] text-faint">No change</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button class="btn-ghost" data-modal-target="deposit-modal">
+              <i class="ph ph-arrow-down-left text-sm"></i>Deposit
+            </button>
+            <button class="btn-ghost" data-modal-target="withdraw-modal">
+              <i class="ph ph-arrow-up-right text-sm"></i>Withdraw
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══ Row 2 — Balances table + Pending ═════════════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <!-- Balances -->
+        <section class="col-span-12 xl:col-span-8 dash-panel overflow-hidden flex flex-col contain-paint">
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-border-subtle">
+            <div class="flex items-center gap-2.5">
+              <span class="dash-icon-chip"><i class="ph ph-coins"></i></span>
+              <div>
+                <h2 class="dash-title">Balances</h2>
+                <p class="dash-subtitle">Available and locked by asset</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="tbl-search w-full sm:w-48">
+                <i class="ph ph-magnifying-glass text-faint text-base"></i>
+                <label for="bal-search" class="sr-only">Search balances</label>
+                <input id="bal-search" type="text" placeholder="Search…" />
+              </div>
+              <label class="flex items-center gap-2 h-[38px] px-3 rounded-xl border border-border bg-w1 cursor-pointer">
+                <input type="checkbox" class="cp-check" checked />
+                <span class="text-[12.5px] font-medium text-text whitespace-nowrap">Hide zero</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto flex-1 min-w-0">
+            <table class="cp-table min-w-[820px]">
+              <caption class="sr-only">
+                Wallet balances by asset showing total, available and locked amounts with USD value
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Asset</th>
+                  <th scope="col">Network</th>
+                  <th scope="col" class="text-right">Total</th>
+                  <th scope="col" class="text-right">Available</th>
+                  <th scope="col" class="text-right">In Order</th>
+                  <th scope="col" class="text-right">Value</th>
+                  <th scope="col" class="text-right w-[140px]">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/btc.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Bitcoin" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">Bitcoin</span>
+                        <span class="coin-ticker">BTC</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">Bitcoin</span></td>
+                  <td class="num-cell">0.29800</td>
+                  <td class="num-cell">0.27300</td>
+                  <td class="num-cell text-muted">0.02500</td>
+                  <td class="num-cell">$20,091.16</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/eth.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Ethereum" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">Ethereum</span>
+                        <span class="coin-ticker">ETH</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">ERC-20</span></td>
+                  <td class="num-cell">4.10800</td>
+                  <td class="num-cell">4.10800</td>
+                  <td class="num-cell text-muted">0.00000</td>
+                  <td class="num-cell">$12,912.36</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/sol.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Solana" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">Solana</span>
+                        <span class="coin-ticker">SOL</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">Solana</span></td>
+                  <td class="num-cell">45.18000</td>
+                  <td class="num-cell">33.18000</td>
+                  <td class="num-cell text-muted">12.00000</td>
+                  <td class="num-cell">$6,695.68</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/usdt.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Tether" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">Tether</span>
+                        <span class="coin-ticker">USDT</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">TRC-20</span></td>
+                  <td class="num-cell">2,415.30</td>
+                  <td class="num-cell">2,415.30</td>
+                  <td class="num-cell text-muted">0.00</td>
+                  <td class="num-cell">$2,415.54</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/bnb.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="BNB" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">BNB</span>
+                        <span class="coin-ticker">BNB</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">BEP-20</span></td>
+                  <td class="num-cell">7.42000</td>
+                  <td class="num-cell">7.42000</td>
+                  <td class="num-cell text-muted">0.00000</td>
+                  <td class="num-cell">$4,304.34</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/xrp.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="XRP" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">XRP</span>
+                        <span class="coin-ticker">XRP</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td><span class="net-badge">XRP Ledger</span></td>
+                  <td class="num-cell">6,220.00</td>
+                  <td class="num-cell">6,220.00</td>
+                  <td class="num-cell text-muted">0.00</td>
+                  <td class="num-cell">$3,819.08</td>
+                  <td class="text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="deposit-modal">
+                        Deposit
+                      </button>
+                      <button class="btn-ghost h-8 px-2.5 text-[11.5px]" data-modal-target="withdraw-modal">
+                        Send
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="border-t border-border">
+                  <td class="font-semibold text-heading">Total · 6 assets</td>
+                  <td></td>
+                  <td class="num-cell text-faint">—</td>
+                  <td class="num-cell text-faint">—</td>
+                  <td class="num-cell text-faint">—</td>
+                  <td class="num-cell font-semibold">$50,238.16</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- Pending + security -->
+        <section class="col-span-12 xl:col-span-4 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="dash-icon-chip is-warning"><i class="ph ph-hourglass-medium"></i></span>
+              <div>
+                <h2 class="dash-title">Pending</h2>
+                <p class="dash-subtitle">Awaiting confirmation</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="mt-4 divide-y divide-border-subtle">
+            <li class="flex items-center gap-3 py-3">
+              <span
+                class="w-9 h-9 rounded-xl bg-warning-soft text-warning flex items-center justify-center flex-shrink-0">
+                <i class="ph ph-arrow-down-left"></i>
+              </span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-[12.5px] font-medium text-heading">Deposit · BTC</span>
+                <span class="block text-[11px] text-faint">2 of 3 confirmations</span>
+              </span>
+              <span class="text-right">
+                <span class="num block text-[13px] font-semibold text-heading">0.00620</span>
+                <span class="num block text-[11px] text-muted">$418.00</span>
+              </span>
+            </li>
+            <li class="flex items-center gap-3 py-3">
+              <span
+                class="w-9 h-9 rounded-xl bg-warning-soft text-warning flex items-center justify-center flex-shrink-0">
+                <i class="ph ph-arrow-up-right"></i>
+              </span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-[12.5px] font-medium text-heading">Withdrawal · USDT</span>
+                <span class="block text-[11px] text-faint">Security review</span>
+              </span>
+              <span class="text-right">
+                <span class="num block text-[13px] font-semibold text-heading">2.00</span>
+                <span class="num block text-[11px] text-muted">$2.00</span>
+              </span>
+            </li>
+            <li class="flex items-center gap-3 py-3">
+              <span class="w-9 h-9 rounded-xl bg-info-soft text-info flex items-center justify-center flex-shrink-0">
+                <i class="ph ph-arrows-left-right"></i>
+              </span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-[12.5px] font-medium text-heading">Transfer · SOL</span>
+                <span class="block text-[11px] text-faint">Hot → Cold storage</span>
+              </span>
+              <span class="text-right">
+                <span class="num block text-[13px] font-semibold text-heading">12.00</span>
+                <span class="num block text-[11px] text-muted">$1,778.40</span>
+              </span>
+            </li>
+            <li class="flex items-center gap-3 py-3">
+              <span
+                class="w-9 h-9 rounded-xl bg-warning-soft text-warning flex items-center justify-center flex-shrink-0">
+                <i class="ph ph-bank"></i>
+              </span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-[12.5px] font-medium text-heading">Bank deposit · USD</span>
+                <span class="block text-[11px] text-faint">Clears in 1–2 business days</span>
+              </span>
+              <span class="text-right">
+                <span class="num block text-[13px] font-semibold text-heading">$1,000.00</span>
+                <span class="num block text-[11px] text-muted">ACH</span>
+              </span>
+            </li>
+          </ul>
+
+          <!-- Security status — bounded content, fills the column.
+                 mt-auto here (not on the button) so the slack collapses
+                 above this block rather than opening a gap below it. -->
+          <div class="mt-auto pt-4 border-t border-border-subtle">
+            <h3 class="text-[12.5px] font-semibold text-heading mb-3">
+              Security
+            </h3>
+            <ul class="space-y-2.5">
+              <li class="flex items-center gap-2.5">
+                <i class="ph-fill ph-check-circle text-bull text-base"></i>
+                <span class="text-[12.5px] text-text flex-1">Two-factor authentication</span>
+                <span class="cp-pill cp-pill-done">On</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="ph-fill ph-check-circle text-bull text-base"></i>
+                <span class="text-[12.5px] text-text flex-1">Withdrawal allowlist</span>
+                <span class="cp-pill cp-pill-done">On</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="ph-fill ph-check-circle text-bull text-base"></i>
+                <span class="text-[12.5px] text-text flex-1">Anti-phishing code</span>
+                <span class="cp-pill cp-pill-done">On</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="ph ph-warning-circle text-warning text-base"></i>
+                <span class="text-[12.5px] text-text flex-1">Device verification</span>
+                <span class="cp-pill cp-pill-pending">Setup</span>
+              </li>
+            </ul>
+          </div>
+
+          <a class='btn-ghost w-full mt-4' href='/security.html'>
+            Security settings<i class="ph ph-arrow-right text-sm"></i>
+          </a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ Modal — Deposit ════════════════════════════════════════ -->
+  <div class="pp-modal" id="deposit-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="deposit-title">
+    <div class="pp-modal-box max-w-md">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="deposit-title" class="text-[15px] font-semibold text-heading">
+          Deposit Crypto
+        </h2>
+
+        <button type="button" class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 space-y-4">
+
+        <!-- Asset -->
+        <div>
+          <label for="dep-asset" class="field-label">Asset</label>
+
+          <select id="dep-asset" class="field">
+            <option value="BTC">Bitcoin (BTC)</option>
+          </select>
+        </div>
+
+        <!-- Network -->
+        <div>
+
+          <p class="field-hint" id="network-warning">
+            Send only BTC on the Bitcoin network to this address.
+            Other assets will be lost permanently.
+          </p>
+        </div>
+
+        <!-- QR Code -->
+        <div class="flex justify-center py-2">
+          <div id="deposit-qr" class="bg-white p-3 rounded-lg" aria-label="Deposit QR code"></div>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <span class="field-label">Deposit address</span>
+
+          <div class="addr-box">
+            <span id="deposit-address" class="addr flex-1 break-all">
+              bc1qhenatq4a5kd252w6dj720v9vwa5l8s962eqr9f
+            </span>
+
+            <button type="button" id="copy-deposit-address" class="topbar-icon-btn w-8 h-8 flex-shrink-0"
+              aria-label="Copy deposit address" title="Copy address">
+              <i id="copy-icon" class="ph ph-copy text-base"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Deposit information -->
+        <dl class="pt-1">
+
+          <div class="stat-row">
+            <dt>Minimum deposit</dt>
+            <dd id="minimum-deposit">0.0001 BTC</dd>
+          </div>
+
+          <div class="stat-row">
+            <dt>Confirmations required</dt>
+            <dd id="confirmations-required">3</dd>
+          </div>
+
+          <div class="stat-row">
+            <dt>Expected arrival</dt>
+            <dd id="expected-arrival">~30 minutes</dd>
+          </div>
+
+        </dl>
+
+        <!-- Warning -->
+        <div class="flex gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+          <i class="ph ph-warning text-amber-600 text-lg flex-shrink-0"></i>
+
+          <p class="text-xs text-amber-700">
+            Make sure you send the correct asset using the selected network.
+            Sending funds through an unsupported network may result in permanent loss.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button type="button" class="btn-ghost" data-modal-close>
+          Close
+        </button>
+        <button type="button" id="deposit-sent-btn" class="btn-primary">
+          Sent
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="transaction-success-modal" class="pp-modal" role="dialog" aria-modal="true"
+    aria-labelledby="transaction-success-title">
+    <div class="pp-modal-box max-w-sm">
+
+      <div class="p-6 text-center">
+
+        <div class="mx-auto mb-4 flex items-center justify-center w-12 h-12 rounded-full bg-green-100">
+          <i class="ph ph-check text-2xl text-green-600"></i>
+        </div>
+
+        <h2 id="transaction-success-title" class="text-lg font-semibold text-heading">
+          Account Funds Successful
+        </h2>
+
+        <p class="mt-2 text-sm text-muted">
+          Please wait for the system to validate your transaction.
+        </p>
+
+        <button type="button" id="transaction-success-close" class="btn-primary w-full mt-5">
+          Okay
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══ Modal — Withdraw ═══════════════════════════════════════ -->
+  <div class="pp-modal" id="withdraw-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
+    <div class="pp-modal-box max-w-md">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="withdraw-title" class="text-[15px] font-semibold text-heading">
+          Withdraw Crypto
+        </h2>
+        <button class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form class="p-5 space-y-4">
+        <div>
+          <label for="wd-asset" class="field-label">Asset</label>
+          <select id="wd-asset" class="field">
+            <option>Bitcoin (BTC) — 0.27300 available</option>
+            <option>Ethereum (ETH) — 4.10800 available</option>
+            <option>Tether (USDT) — 2,415.30 available</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="wd-address" class="field-label">Destination address</label>
+          <input id="wd-address" required minlength="26" data-label="Destination address" type="text" class="field addr"
+            placeholder="bc1q…" />
+          <p class="field-hint">
+            Double-check the address. Crypto transfers cannot be reversed.
+          </p>
+        </div>
+
+        <div>
+          <label for="wd-amount" class="field-label">Amount</label>
+          <div class="relative">
+            <input id="wd-amount" required pattern="[0-9]*[.,]?[0-9]+" data-label="Amount"
+              data-pattern-message="Enter an amount, for example 0.05" type="text" inputmode="decimal"
+              class="field num pr-16" value="0.05000" />
+            <button type="button"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-primary hover:text-primary-strong transition-colors">
+              MAX
+            </button>
+          </div>
+          <p class="field-hint">
+            Available
+            <span class="num font-semibold text-text">0.27300 BTC</span> · ≈
+            <span class="num font-semibold text-text">$3,371.00</span>
+          </p>
+        </div>
+
+        <dl class="pt-1">
+          <div class="stat-row">
+            <dt>Network fee</dt>
+            <dd>0.00012 BTC</dd>
+          </div>
+          <div class="stat-row">
+            <dt>You will receive</dt>
+            <dd>0.04988 BTC</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Daily limit remaining</dt>
+            <dd>$46,629.00</dd>
+          </div>
+        </dl>
+
+        <div class="flex items-start gap-2.5 p-3 rounded-xl border border-warning/40 bg-warning-soft">
+          <i class="ph-fill ph-warning text-warning text-base mt-0.5"></i>
+          <p class="text-[11.5px] text-text leading-relaxed">
+            Withdrawals to a new address are held for 24 hours as a security measure. Add this address to your allowlist
+            to skip the hold.
+          </p>
+        </div>
+      </form>
+
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button class="btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn-primary" data-modal-close>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Modal — Transfer between wallets ═══════════════════════ -->
+  <div class="pp-modal" id="transfer-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="transfer-title">
+    <div class="pp-modal-box max-w-md">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="transfer-title" class="text-[15px] font-semibold text-heading">
+          Transfer Between Wallets
+        </h2>
+        <button class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form class="p-5 space-y-4">
+        <div>
+          <label for="tr-from" class="field-label">From</label>
+          <select id="tr-from" class="field">
+            <option>Hot Wallet — $28,420.16</option>
+            <option>Cold Storage — $19,403.40</option>
+          </select>
+        </div>
+
+        <div class="flex justify-center">
+          <span class="w-8 h-8 rounded-full bg-subtle text-muted flex items-center justify-center">
+            <i class="ph ph-arrow-down text-base"></i>
+          </span>
+        </div>
+
+        <div>
+          <label for="tr-to" class="field-label">To</label>
+          <select id="tr-to" class="field">
+            <option>Cold Storage — $19,403.40</option>
+            <option>Hot Wallet — $28,420.16</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tr-asset" class="field-label">Asset &amp; amount</label>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="tr-asset" class="field">
+              <option>BTC</option>
+              <option>ETH</option>
+              <option>SOL</option>
+            </select>
+            <input type="text" inputmode="decimal" class="field num" value="0.10000" aria-label="Transfer amount"
+              required pattern="[0-9]*[.,]?[0-9]+" data-label="Transfer amount" />
+          </div>
+          <p class="field-hint">Internal transfers are instant and free.</p>
+        </div>
+      </form>
+
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button class="btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn-primary" data-modal-close>Transfer</button>
+      </div>
+    </div>
+  </div>
+  <script defer src="index.js"></script>
+</body>
+
+</html>

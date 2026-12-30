@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=211dd949-33f5-41b2-a80e-1e238443483d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="hosting-provider" content="Netlify">
+  <meta name="netlify-deploy"
+    content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=211dd949-33f5-41b2-a80e-1e238443483d">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CryptoPilot Live Prices – real-time streaming cryptocurrency quotes with order book, recent trades and live price alerts." />
+  <title>Live Prices | CryptoPilot – AI Crypto Trading Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    // Applied before first paint so the page never flashes the wrong theme.
+    (function () {
+      const saved = localStorage.getItem("CryptoPilot-theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const isDark = saved ? saved === "dark" : prefersDark;
+      if (isDark) document.documentElement.classList.add("dark");
+
+      const sidebarState = localStorage.getItem("CryptoPilot-sidebar");
+      if (sidebarState === "collapsed") {
+        document.documentElement.classList.add("sidebar-collapsed");
+      }
+    })();
+  </script>
+  <link href="assets/css/index.css" rel="stylesheet">
+</head>
+
+<body class="bg-bg text-text font-sans antialiased">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:text-sm focus:font-semibold">Skip
+    to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+     CryptoPilot — Sidebar (mobile drawer + desktop rail)
+
+     Shared by every page. The two navs below are generated from a single
+     definition, so a link added to one always exists in the other.
+     ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobile-sidebar-overlay"
+    class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300 lg:hidden"
+    onclick="closeMobileSidebar()"></div>
+
+  <!-- Mobile Sidebar (drawer) -->
+  <aside id="mobile-sidebar"
+    class="fixed top-0 left-0 z-50 h-full w-[280px] bg-w1 shadow-2xl transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col"
+    aria-label="Mobile navigation">
+    <div class="h-16 flex items-center justify-between px-4 border-b border-border shrink-0">
+      <a class='flex items-center gap-2' href='/'>
+        <img src="./assets/images/header-logo-7aod97.svg"alt="" width="32" height="32"
+          class="w-9 h-9 object-contain flex-shrink-0" />
+        <span class="text-lg font-bold tracking-tight whitespace-nowrap">
+          <span class="text-primary">Crypto</span><span class="text-warning">Pilot</span>
+        </span>
+      </a>
+      <button id="mobile-sidebar-close"
+        class="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:bg-primary/5 transition-colors"
+        onclick="closeMobileSidebar()" aria-label="Close navigation">
+        <i class="ph ph-x text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
+      <p class="nav-section">Main</p>
+      <a class='mobile-nav-item flex items-center gap-3 px-4 py-3 rounded-xl' data-page='index' href='/'>
+        <i class="ph ph-squares-four text-xl"></i>
+        <span class="font-medium">Dashboard</span>
+      </a>
+      <p class="nav-section">Markets</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-xl"></i>
+          <span class="font-medium flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='market-overview' href='/market-overview.html'>Market Overview</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='live-prices' href='/live-prices.html'>Live Prices</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='trending-coins' href='/trending-coins.html'>Trending Coins</a>
+        </div>
+      </div>
+
+
+      <p class="nav-section">Account</p>
+      <div data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-xl"></i>
+          <span class="font-medium flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="hidden mt-1 space-y-0.5" data-nav-menu>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='user-profile' href='/user-profile.html'>User Profile</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='settings' href='/settings.html'>Settings</a>
+          <a class='block px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary/5 transition-colors'
+            data-page='security' href='/security.html'>Security</a>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+
+  <!-- Desktop Sidebar -->
+  <aside id="sidebar"
+    class="fixed top-0 left-0 z-40 h-full w-64 bg-w1 border-r border-border hidden lg:flex flex-col transition-all duration-300"
+    aria-label="Main navigation">
+    <!-- Brand -->
+    <div class="h-16 flex items-center px-4 border-b border-border shrink-0">
+      <a class='flex items-center gap-2 min-w-0' href='/'>
+        <img src="./assets/images/header-logo-7aod97.svg"alt="" width="36" height="36"
+          class="w-9 h-9 object-contain flex-shrink-0" />
+        <span class="nav-text leading-tight min-w-0">
+          <span class="brand-wordmark">CryptoPilot</span>
+          <span class="brand-tagline">Investment</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Navigation. min-h-0 is required: without it a flex child refuses to
+       shrink below its content height, so the nav overruns the footer
+       instead of scrolling. -->
+    <nav class="flex-1 min-h-0 overflow-y-auto py-3 px-3 space-y-1">
+      <p class="nav-section nav-text">Main</p>
+      <a class='nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl' data-page='index' href='/'>
+        <i class="ph ph-squares-four text-2xl flex-shrink-0"></i>
+        <span class="nav-text font-medium whitespace-nowrap">Dashboard</span>
+      </a>
+      <p class="nav-section nav-text">Markets</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="market-overview-group">
+          <i class="ph ph-chart-bar text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Markets</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='market-overview' href='/market-overview.html'>Market Overview</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='live-prices' href='/live-prices.html'>Live Prices</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='trending-coins' href='/trending-coins.html'>Trending Coins</a>
+        </div>
+      </div>
+
+      <p class="nav-section nav-text">Account</p>
+      <div class="nav-group" data-nav-group>
+        <button type="button" data-nav-trigger aria-expanded="false"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl" data-page="user-profile-group">
+          <i class="ph ph-user-circle text-2xl flex-shrink-0"></i>
+          <span class="nav-text font-medium whitespace-nowrap flex-1 text-left">Account</span>
+          <i class="ph ph-caret-down nav-text text-xs flex-shrink-0 transition-transform"></i>
+        </button>
+        <div class="nav-text hidden mt-1 flex-col gap-0.5" data-nav-menu>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='user-profile' href='/user-profile.html'>User Profile</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='settings' href='/settings.html'>Settings</a>
+          <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+            data-page='security' href='/security.html'>Security</a>
+            <a class='nav-sub px-3 py-1.5 rounded-lg text-xs text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+              data-page='security' href='/wallet.html'>Wallet</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Footer — mini / collapsed state -->
+    <div class="sidebar-footer-mini px-3 py-4 flex flex-col items-center gap-3 border-t border-border-subtle shrink-0">
+      <a aria-label='Help and support'
+        class='w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:text-primary hover:bg-primary-soft transition-colors'
+        href='/help-center'>
+        <i class="ph ph-question text-lg"></i>
+      </a>
+      <span class="text-[10px] font-medium text-faint">v1.0</span>
+    </div>
+
+    <!-- Footer — expanded state: a live Investment snapshot, not decoration -->
+    <div class="sidebar-footer-full px-3 pb-3 pt-3 border-t border-border-subtle shrink-0">
+      <div class="w-full rounded-xl bg-primary-soft border border-transparent p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-primary">Investment Value</span>
+          <span class="flex items-center gap-1.5">
+            <span class="live-dot"></span>
+            <span class="text-[10px] font-semibold text-bull uppercase tracking-wide">Live</span>
+          </span>
+        </div>
+        <p class="num text-[18px] font-bold text-heading mt-2 leading-none">
+          $50,000.93
+        </p>
+        <div class="flex items-center justify-between gap-2 mt-2.5">
+          <span class="chip-bull"><i class="ph ph-trend-up text-[10px]"></i>2.65%</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header id="topbar" data-scrolled="false"
+    class="fixed top-0 right-0 z-30 h-16 bg-w1/85 backdrop-blur-xl border-b border-border-subtle left-0 lg:left-64 transition-all duration-300 data-[scrolled=true]:shadow-sm">
+    <div class="flex items-center justify-between h-full gap-2 px-4 lg:px-6">
+      <!-- Left: toggle + breadcrumb + search -->
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button id="sidebar-toggle" class="topbar-icon-btn flex w-10 h-10 flex-shrink-0" aria-label="Toggle sidebar">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+
+        <div class="topbar-divider hidden md:block mx-1"></div>
+
+        <!-- Global search -->
+        <div
+          class="topbar-search relative hidden xl:flex items-center w-64 2xl:w-80 h-10 px-3 ml-2 rounded-xl bg-subtle border border-transparent group">
+          <i
+            class="ph ph-magnifying-glass text-faint text-lg group-focus-within:text-primary transition-colors flex-shrink-0"></i>
+          <label for="topbar-search" class="sr-only">Search markets, assets, transactions</label>
+          <input id="topbar-search" type="text" placeholder="Search markets, assets…"
+            class="flex-1 min-w-0 h-full bg-transparent px-2.5 text-sm text-text placeholder:text-faint focus:outline-none" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
+
+      <!-- Right: actions -->
+      <div class="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+        <!-- Quick action: Trade (primary CTA) -->
+
+
+
+
+        <!-- Theme -->
+        <button id="theme-toggle" class="topbar-icon-btn w-10 h-10" aria-label="Toggle dark mode">
+          <i id="theme-icon" class="ph ph-moon text-xl"></i>
+        </button>
+
+        <!-- Messages -->
+        <div class="relative hidden sm:block">
+          <button id="messages-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Messages"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-chat-circle-dots text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary text-[10px] font-bold leading-none text-white flex items-center justify-center">2</span>
+          </button>
+
+          <div id="messages-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Messages</h3>
+              <a class='dash-link' href='/messages'>Open inbox</a>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/messages?thread=sarah-chen'>
+                <img src="./assets/images/user3.png" alt="" class="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Sarah Chen</span>
+                  <span class="block text-xs text-muted mt-0.5 truncate">Reviewed your ETH position — looks
+                    solid.</span>
+                  <span class="block text-[11px] text-faint mt-1">12 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/messages?thread=support-team'>
+                <img src="./assets/images/user5.png" alt="" class="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Support Team</span>
+                  <span class="block text-xs text-muted mt-0.5 truncate">Your withdrawal has been approved.</span>
+                  <span class="block text-[11px] text-faint mt-1">1 hour ago</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="relative">
+          <button id="notifications-btn" class="topbar-icon-btn relative w-10 h-10" aria-label="Notifications"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="topbar-badge absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-danger text-[10px] font-bold leading-none text-white flex items-center justify-center">3</span>
+          </button>
+
+          <div id="notifications-dropdown"
+            class="dropdown-menu fixed left-2 right-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+              <h3 class="font-semibold text-heading text-sm">Notifications</h3>
+              <button class="dash-link" data-notif-mark-all>Mark all read</button>
+            </div>
+            <div class="p-2 max-h-72 overflow-y-auto space-y-1">
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors' href='/ai-signals'>
+                <span class="dash-icon-chip flex-shrink-0"><i class="ph ph-robot"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">New AI signal</span>
+                  <span class="block text-xs text-muted mt-0.5">BUY ETH — 87% confidence</span>
+                  <span class="block text-[11px] text-faint mt-1">2 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors' href='/open-orders'>
+                <span class="dash-icon-chip is-info flex-shrink-0"><i class="ph ph-check-circle"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Order filled</span>
+                  <span class="block text-xs text-muted mt-0.5">Bought 0.25 BTC at $67,420</span>
+                  <span class="block text-[11px] text-faint mt-1">25 min ago</span>
+                </span>
+              </a>
+              <a class='flex items-start gap-3 p-3 rounded-xl hover:bg-primary/5 transition-colors'
+                href='/market-overview'>
+                <span class="dash-icon-chip is-warning flex-shrink-0"><i class="ph ph-warning"></i></span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-medium text-heading">Price alert</span>
+                  <span class="block text-xs text-muted mt-0.5">SOL dropped below $140</span>
+                  <span class="block text-[11px] text-faint mt-1">1 hour ago</span>
+                </span>
+              </a>
+            </div>
+            <div class="p-3 border-t border-border">
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-divider mx-1.5 hidden sm:block"></div>
+
+        <!-- Profile -->
+        <div class="relative">
+          <button id="profile-btn"
+            class="flex items-center gap-2 sm:gap-2.5 h-11 pl-1 pr-2 sm:pr-2.5 rounded-xl hover:bg-primary/5 transition-colors"
+            aria-haspopup="true" aria-expanded="false">
+            
+            <span class="hidden lg:block text-left leading-tight">
+              <span class="block text-sm font-semibold text-heading">Alex Mercer</span>
+              <span class="block text-[11px] text-muted">Pro Investor</span>
+            </span>
+            <i class="ph ph-caret-down text-faint hidden sm:block text-sm"></i>
+          </button>
+
+          <div id="profile-dropdown"
+            class="dropdown-menu fixed right-2 top-16 w-64 sm:absolute sm:right-0 sm:top-full sm:mt-3 bg-w1 rounded-2xl shadow-xl border border-border opacity-0 pointer-events-none scale-95 origin-top-right z-50">
+            <div class="p-4 border-b border-border">
+              <div class="flex items-center gap-3">
+                <span class="min-w-0">
+                  <span class="block font-semibold text-heading text-sm">Alex Mercer</span>
+                  <span class="block text-xs text-muted truncate">alex@cryptopilot.io</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border-subtle">
+                <span class="text-[11px] text-muted">Investment</span>
+                <span class="num text-[13px] font-semibold text-heading">$50,000.93</span>
+              </div>
+            </div>
+            <div class="p-2">
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/user-profile.html'>
+                <i class="ph ph-user-circle text-lg"></i><span class="text-sm">My Profile</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/wallet.html'>
+                <i class="ph ph-wallet text-lg"></i><span class="text-sm">My Wallet</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/security.html'>
+                <i class="ph ph-shield-check text-lg"></i><span class="text-sm">Security</span>
+              </a>
+              <a class='flex items-center gap-3 px-3 py-2.5 rounded-xl text-text hover:bg-primary/5 transition-colors'
+                href='/settings.html'>
+                <i class="ph ph-gear text-lg"></i><span class="text-sm">Settings</span>
+              </a>
+            </div>
+            <div class="p-2 border-t border-border">
+              <button
+                class="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-danger hover:bg-danger-soft transition-colors"
+                data-logout>
+                <i class="ph ph-sign-out text-lg"></i><span class="text-sm">Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ Modal — Confirm logout ═══════════════════════════════════════
+     Part of the topbar partial so every page carrying the profile menu
+     also carries its confirmation. -->
+  <div class="pp-modal" id="logout-modal" data-modal role="dialog" aria-modal="true"
+    aria-labelledby="logout-modal-title">
+    <div class="pp-modal-box max-w-sm">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <h2 id="logout-modal-title" class="text-[15px] font-semibold text-heading">
+          Sign out
+        </h2>
+        <button class="topbar-icon-btn w-9 h-9" data-modal-close aria-label="Close dialog">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5">
+        <p class="text-[13.5px] text-text leading-relaxed">
+          Sign out of CryptoPilot on this device? Your theme and layout preferences are kept.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-border">
+        <button class="btn-ghost" data-modal-close>Stay signed in</button>
+        <a class='btn-danger' data-confirm-logout href='/login.html'>
+          <i class="ph ph-sign-out text-base"></i>
+          Sign out
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <main id="main-content" class="pt-16 ml-0 lg:ml-64 transition-all duration-300">
+    <div class="p-3 lg:p-5 space-y-4">
+      <!-- ══ Page heading ══════════════════════════════════════════ -->
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-xl font-bold text-heading tracking-tight">
+              Live Prices
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-bull-soft">
+              <span class="live-dot"></span>
+              <span class="text-[10px] font-bold text-bull uppercase tracking-wide">Streaming</span>
+            </span>
+          </div>
+          <p class="text-[13px] text-muted mt-1">
+            Demo quotes across 240 trading pairs, simulated in the browser.
+            <span class="text-faint">Last tick</span>
+            <span class="num font-medium text-text" data-last-tick>just now</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Live stream toggle -->
+          <div class="flex items-center gap-2.5 h-[38px] px-3 rounded-xl border border-border bg-w1">
+            <span class="text-[12.5px] font-medium text-text">Live</span>
+            <button id="stream-toggle" class="switch" role="switch" aria-checked="true"
+              aria-label="Toggle live price streaming"></button>
+          </div>
+          <div class="relative" data-dropdown>
+            <button type="button" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" class="btn-ghost">
+              <i class="ph ph-coins text-base"></i>
+              <span data-dropdown-label>USDT Pairs</span>
+              <i class="ph ph-caret-down text-xs"></i>
+            </button>
+            <div data-dropdown-menu role="menu"
+              class="hidden absolute right-0 top-full mt-2 z-30 min-w-[150px] p-1.5 bg-w1 border border-border rounded-xl shadow-lg">
+              <button data-value="USDT Pairs" role="menuitem"
+                class="block w-full text-left px-3 py-2 text-[13px] rounded-lg text-text hover:bg-primary/5 transition-colors">
+                USDT Pairs
+              </button>
+              <button data-value="BTC Pairs" role="menuitem"
+                class="block w-full text-left px-3 py-2 text-[13px] rounded-lg text-text hover:bg-primary/5 transition-colors">
+                BTC Pairs
+              </button>
+              <button data-value="ETH Pairs" role="menuitem"
+                class="block w-full text-left px-3 py-2 text-[13px] rounded-lg text-text hover:bg-primary/5 transition-colors">
+                ETH Pairs
+              </button>
+              <button data-value="All Pairs" role="menuitem"
+                class="block w-full text-left px-3 py-2 text-[13px] rounded-lg text-text hover:bg-primary/5 transition-colors">
+                All Pairs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ Ticker strip ══════════════════════════════════════════ -->
+      <section class="dash-panel py-2.5 overflow-hidden contain-paint" aria-label="Live market ticker">
+        <div class="ticker" data-ticker>
+          <!-- Track is duplicated in JS to create a seamless loop -->
+          <div class="ticker-track" data-ticker-track>
+            <span class="ticker-item"><span class="ticker-sym">BTC</span><span
+                class="ticker-price">$67,420.00</span><span class="ticker-chg txt-bull">+1.92%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">ETH</span><span
+                class="ticker-price">$3,142.80</span><span class="ticker-chg txt-bull">+4.10%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">SOL</span><span class="ticker-price">$148.20</span><span
+                class="ticker-chg txt-bull">+8.42%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">BNB</span><span class="ticker-price">$580.10</span><span
+                class="ticker-chg txt-bull">+0.84%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">XRP</span><span class="ticker-price">$0.6140</span><span
+                class="ticker-chg txt-bear">−5.70%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">ADA</span><span class="ticker-price">$0.4820</span><span
+                class="ticker-chg txt-bear">−3.20%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">AVAX</span><span class="ticker-price">$36.85</span><span
+                class="ticker-chg txt-bull">+5.21%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">DOT</span><span class="ticker-price">$6.42</span><span
+                class="ticker-chg txt-bull">+1.14%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">LINK</span><span class="ticker-price">$14.68</span><span
+                class="ticker-chg txt-bull">+2.31%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">MATIC</span><span
+                class="ticker-price">$0.7240</span><span class="ticker-chg txt-bull">+1.36%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">DOGE</span><span class="ticker-price">$0.1284</span><span
+                class="ticker-chg txt-bear">−2.14%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">NEAR</span><span class="ticker-price">$5.18</span><span
+                class="ticker-chg txt-bull">+6.08%</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Row 1 — Live table + Order book / Trades ═════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <!-- Streaming price table -->
+        <section class="col-span-12 xl:col-span-8 dash-panel overflow-hidden flex flex-col contain-paint">
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-border-subtle">
+            <div class="flex items-center gap-2.5">
+              <span class="dash-icon-chip"><i class="ph ph-pulse"></i></span>
+              <div>
+                <h2 class="dash-title">Live Market Prices</h2>
+                <p class="dash-subtitle">
+                  Simulated quotes, updated every 2s
+                </p>
+              </div>
+            </div>
+            <div class="tbl-search w-full sm:w-56">
+              <i class="ph ph-magnifying-glass text-faint text-base"></i>
+              <label for="pair-search" class="sr-only">Search trading pairs</label>
+              <input id="pair-search" type="text" placeholder="Search pair…" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto flex-1 whitespace-nowrap">
+            <table class="cp-table cp-table-sticky min-w-[820px]" data-live-table>
+              <caption class="sr-only">
+                Live cryptocurrency prices with 24 hour change, high, low,
+                volume and a 24 hour trend sparkline. Values update
+                automatically.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="w-[44px]">
+                    <span class="sr-only">Favourite</span>
+                  </th>
+                  <th scope="col">Pair</th>
+                  <th scope="col" class="text-right">Last Price</th>
+                  <th scope="col" class="text-right">24h Change</th>
+                  <th scope="col" class="text-right">24h High</th>
+                  <th scope="col" class="text-right">24h Low</th>
+                  <th scope="col" class="text-right">Volume</th>
+                  <th scope="col" class="text-right">Trend</th>
+                </tr>
+              </thead>
+              <tbody aria-live="polite" aria-relevant="text" aria-label="Live price updates">
+                <tr data-row data-price="67420.00" data-step="42">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Bitcoin to watchlist" aria-pressed="true">
+                      <i class="ph-fill ph-star text-secondary text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/btc.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Bitcoin" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">BTC / USDT</span>
+                        <span class="coin-ticker">Bitcoin</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$67,420.00</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+1.92%</span>
+                  </td>
+                  <td class="num-cell">$68,150.00</td>
+                  <td class="num-cell">$65,980.00</td>
+                  <td class="num-cell">$28.41B</td>
+                  <td>
+                    <div id="lp-btc" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="3142.80" data-step="6">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Ethereum to watchlist" aria-pressed="true">
+                      <i class="ph-fill ph-star text-secondary text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/eth.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Ethereum" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">ETH / USDT</span>
+                        <span class="coin-ticker">Ethereum</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$3,142.80</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+4.10%</span>
+                  </td>
+                  <td class="num-cell">$3,188.40</td>
+                  <td class="num-cell">$2,986.20</td>
+                  <td class="num-cell">$14.02B</td>
+                  <td>
+                    <div id="lp-eth" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="148.20" data-step="0.6">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Solana to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/sol.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Solana" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">SOL / USDT</span>
+                        <span class="coin-ticker">Solana</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$148.20</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+8.42%</span>
+                  </td>
+                  <td class="num-cell">$151.80</td>
+                  <td class="num-cell">$135.40</td>
+                  <td class="num-cell">$3.92B</td>
+                  <td>
+                    <div id="lp-sol" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="580.10" data-step="1.2">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors" aria-label="Add BNB to watchlist"
+                      aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/bnb.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="BNB" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">BNB / USDT</span>
+                        <span class="coin-ticker">BNB</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$580.10</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+0.84%</span>
+                  </td>
+                  <td class="num-cell">$589.30</td>
+                  <td class="num-cell">$571.60</td>
+                  <td class="num-cell">$1.84B</td>
+                  <td>
+                    <div id="lp-bnb" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="0.6140" data-step="0.004">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Ripple to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/xrp.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="XRP" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">XRP / USDT</span>
+                        <span class="coin-ticker">Ripple</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$0.6140</td>
+                  <td class="text-right">
+                    <span class="chip-bear" data-cell="chg">−5.70%</span>
+                  </td>
+                  <td class="num-cell">$0.6580</td>
+                  <td class="num-cell">$0.6080</td>
+                  <td class="num-cell">$1.28B</td>
+                  <td>
+                    <div id="lp-xrp" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="36.85" data-step="0.18">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Avalanche to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/avax.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Avalanche" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">AVAX / USDT</span>
+                        <span class="coin-ticker">Avalanche</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$36.85</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+5.21%</span>
+                  </td>
+                  <td class="num-cell">$37.42</td>
+                  <td class="num-cell">$34.10</td>
+                  <td class="num-cell">$628.4M</td>
+                  <td>
+                    <div id="lp-avax" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="0.4820" data-step="0.003">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Cardano to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/ada.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Cardano" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">ADA / USDT</span>
+                        <span class="coin-ticker">Cardano</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$0.4820</td>
+                  <td class="text-right">
+                    <span class="chip-bear" data-cell="chg">−3.20%</span>
+                  </td>
+                  <td class="num-cell">$0.5020</td>
+                  <td class="num-cell">$0.4780</td>
+                  <td class="num-cell">$412.6M</td>
+                  <td>
+                    <div id="lp-ada" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="14.68" data-step="0.09">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Chainlink to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/link.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Chainlink" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">LINK / USDT</span>
+                        <span class="coin-ticker">Chainlink</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$14.68</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+2.31%</span>
+                  </td>
+                  <td class="num-cell">$14.92</td>
+                  <td class="num-cell">$14.06</td>
+                  <td class="num-cell">$384.2M</td>
+                  <td>
+                    <div id="lp-link" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+                <tr data-row data-price="6.42" data-step="0.04">
+                  <td>
+                    <button class="text-faint hover:text-secondary transition-colors"
+                      aria-label="Add Polkadot to watchlist" aria-pressed="false">
+                      <i class="ph ph-star text-base"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <a class='flex items-center gap-2.5 group'>
+                      <img src="./assets/images/coin/dot.png" alt="" width="36" height="36" loading="lazy"
+                        class="coin-mark coin-mark-sm" title="Polkadot" />
+                      <span>
+                        <span class="coin-name block group-hover:text-primary transition-colors">DOT / USDT</span>
+                        <span class="coin-ticker">Polkadot</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="num-cell" data-cell="price">$6.42</td>
+                  <td class="text-right">
+                    <span class="chip-bull" data-cell="chg">+1.14%</span>
+                  </td>
+                  <td class="num-cell">$6.58</td>
+                  <td class="num-cell">$6.28</td>
+                  <td class="num-cell">$218.9M</td>
+                  <td>
+                    <div id="lp-dot" class="h-9 w-24 ml-auto" data-chart aria-hidden="true"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 py-3.5 border-t border-border-subtle">
+            <p class="text-[12px] text-muted">
+              Showing <span class="font-semibold text-heading">9</span> of
+              <span class="font-semibold text-heading">240</span> pairs
+            </p>
+          </div>
+        </section>
+
+        <!-- Order book + recent trades -->
+        <section class="col-span-12 xl:col-span-4 dash-panel overflow-hidden flex flex-col contain-paint">
+          <div class="flex items-center justify-between gap-2 px-4 md:px-5 py-4 border-b border-border-subtle">
+            <div class="flex items-center gap-2.5">
+              <span class="dash-icon-chip is-info"><i class="ph ph-list-numbers"></i></span>
+              <div>
+                <h2 class="dash-title">Order Book</h2>
+                <p class="dash-subtitle">BTC / USDT · depth 0.1</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Asks (descending toward spread).
+                 flex-1 + justify-between lets the two ladders absorb any
+                 extra column height, so the card never opens a void in the
+                 middle when the neighbouring table is taller. -->
+          <div class="px-4 md:px-5 pt-3 flex-1 flex flex-col min-h-0">
+            <div
+              class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-faint pb-2">
+              <span>Price (USDT)</span><span>Amount (BTC)</span><span>Total</span>
+            </div>
+            <ul class="flex-1 flex flex-col justify-between gap-[3px]">
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 68%"></span>
+                <span class="relative txt-bear font-medium">67,468.20</span>
+                <span class="relative text-text">0.8420</span>
+                <span class="relative text-muted">56,808</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 54%"></span>
+                <span class="relative txt-bear font-medium">67,459.80</span>
+                <span class="relative text-text">0.6180</span>
+                <span class="relative text-muted">41,690</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 41%"></span>
+                <span class="relative txt-bear font-medium">67,448.10</span>
+                <span class="relative text-text">0.4720</span>
+                <span class="relative text-muted">31,836</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 29%"></span>
+                <span class="relative txt-bear font-medium">67,436.40</span>
+                <span class="relative text-text">0.3140</span>
+                <span class="relative text-muted">21,175</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 18%"></span>
+                <span class="relative txt-bear font-medium">67,428.90</span>
+                <span class="relative text-text">0.1980</span>
+                <span class="relative text-muted">13,350</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bear-soft rounded-sm" style="width: 12%"></span>
+                <span class="relative txt-bear font-medium">67,424.60</span>
+                <span class="relative text-text">0.1340</span>
+                <span class="relative text-muted">9,035</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Spread -->
+          <div class="flex items-center justify-between px-4 md:px-5 py-2.5 my-2 bg-subtle">
+            <span class="num text-[15px] font-bold text-heading">67,420.00</span>
+            <span class="text-[11px] text-muted">
+              Spread <span class="num font-semibold text-text">8.90</span>
+              <span class="text-faint">(0.01%)</span>
+            </span>
+          </div>
+
+          <!-- Bids -->
+          <div class="px-4 md:px-5 flex-1 flex flex-col min-h-0">
+            <ul class="flex-1 flex flex-col justify-between gap-[3px]">
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 22%"></span>
+                <span class="relative txt-bull font-medium">67,411.30</span>
+                <span class="relative text-text">0.2410</span>
+                <span class="relative text-muted">16,246</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 37%"></span>
+                <span class="relative txt-bull font-medium">67,402.60</span>
+                <span class="relative text-text">0.4080</span>
+                <span class="relative text-muted">27,500</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 51%"></span>
+                <span class="relative txt-bull font-medium">67,394.10</span>
+                <span class="relative text-text">0.5640</span>
+                <span class="relative text-muted">38,011</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 64%"></span>
+                <span class="relative txt-bull font-medium">67,385.70</span>
+                <span class="relative text-text">0.7120</span>
+                <span class="relative text-muted">47,977</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 79%"></span>
+                <span class="relative txt-bull font-medium">67,376.20</span>
+                <span class="relative text-text">0.9340</span>
+                <span class="relative text-muted">62,929</span>
+              </li>
+              <li class="relative flex items-center justify-between text-[11.5px] num py-[3px]">
+                <span class="absolute inset-y-0 right-0 bg-bull-soft rounded-sm" style="width: 88%"></span>
+                <span class="relative txt-bull font-medium">67,368.40</span>
+                <span class="relative text-text">1.0820</span>
+                <span class="relative text-muted">72,894</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Buy/sell pressure + aggregate depth -->
+          <div class="px-4 md:px-5 pt-4 pb-4 mt-3 border-t border-border-subtle">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-medium txt-bull">Buy 62%</span>
+              <span class="text-[11px] font-medium txt-bear">38% Sell</span>
+            </div>
+            <div class="flex h-1.5 rounded-full overflow-hidden" role="img"
+              aria-label="Order book pressure: 62 percent buy, 38 percent sell">
+              <span class="bg-bull" style="width: 62%"></span>
+              <span class="bg-bear" style="width: 38%"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3.5">
+              <div>
+                <p class="text-[11px] text-muted">Bid depth (2%)</p>
+                <p class="num text-[13.5px] font-semibold txt-bull mt-0.5">
+                  184.6 BTC
+                </p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-muted">Ask depth (2%)</p>
+                <p class="num text-[13.5px] font-semibold txt-bear mt-0.5">
+                  112.8 BTC
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══ Row 2 — Recent trades + Gainers + Losers ═════════════ -->
+      <div class="grid grid-cols-12 gap-4 items-stretch">
+        <!-- Recent trades -->
+        <section class="col-span-12 md:col-span-6 xl:col-span-4 dash-panel overflow-hidden flex flex-col contain-paint">
+          <div class="flex items-center justify-between gap-2 px-4 md:px-5 py-4 border-b border-border-subtle">
+            <div class="flex items-center gap-2.5">
+              <span class="dash-icon-chip"><i class="ph ph-arrows-left-right"></i></span>
+              <div>
+                <h2 class="dash-title">Recent Trades</h2>
+                <p class="dash-subtitle">BTC / USDT</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto flex-1 min-w-0">
+            <table class="cp-table">
+              <caption class="sr-only">
+                Most recent executed trades for BTC/USDT
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Price</th>
+                  <th scope="col" class="text-right">Amount</th>
+                  <th scope="col" class="text-right">Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="txt-bull num font-medium">67,420.00</td>
+                  <td class="num-cell">0.1840</td>
+                  <td class="num-cell text-muted">14:32:08</td>
+                </tr>
+                <tr>
+                  <td class="txt-bear num font-medium">67,412.60</td>
+                  <td class="num-cell">0.0920</td>
+                  <td class="num-cell text-muted">14:32:04</td>
+                </tr>
+                <tr>
+                  <td class="txt-bull num font-medium">67,418.20</td>
+                  <td class="num-cell">0.3410</td>
+                  <td class="num-cell text-muted">14:31:58</td>
+                </tr>
+                <tr>
+                  <td class="txt-bull num font-medium">67,415.90</td>
+                  <td class="num-cell">0.0640</td>
+                  <td class="num-cell text-muted">14:31:51</td>
+                </tr>
+                <tr>
+                  <td class="txt-bear num font-medium">67,408.40</td>
+                  <td class="num-cell">0.5280</td>
+                  <td class="num-cell text-muted">14:31:47</td>
+                </tr>
+                <tr>
+                  <td class="txt-bull num font-medium">67,414.10</td>
+                  <td class="num-cell">0.1120</td>
+                  <td class="num-cell text-muted">14:31:39</td>
+                </tr>
+                <tr>
+                  <td class="txt-bear num font-medium">67,402.80</td>
+                  <td class="num-cell">0.2760</td>
+                  <td class="num-cell text-muted">14:31:32</td>
+                </tr>
+                <tr>
+                  <td class="txt-bull num font-medium">67,410.50</td>
+                  <td class="num-cell">0.0480</td>
+                  <td class="num-cell text-muted">14:31:26</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Top gainers -->
+        <section class="col-span-12 md:col-span-6 xl:col-span-4 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="dash-icon-chip"><i class="ph ph-trend-up"></i></span>
+              <div>
+                <h2 class="dash-title">Top Gainers</h2>
+                <p class="dash-subtitle">Best 24h performers</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="mt-3 flex-1 divide-y divide-border-subtle">
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">1</span>
+                <img src="./assets/images/coin/inj.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Injective" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Injective</span>
+                  <span class="coin-ticker">INJ</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$28.42</span>
+                  <span class="chip-bull mt-0.5">+9.64%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">2</span>
+                <img src="./assets/images/coin/sol.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Solana" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Solana</span>
+                  <span class="coin-ticker">SOL</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$148.20</span>
+                  <span class="chip-bull mt-0.5">+8.42%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">3</span>
+                <img src="./assets/images/coin/near.jpg" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="NEAR Protocol" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">NEAR Protocol</span>
+                  <span class="coin-ticker">NEAR</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$5.18</span>
+                  <span class="chip-bull mt-0.5">+6.08%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">4</span>
+                <img src="./assets/images/coin/avax.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Avalanche" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Avalanche</span>
+                  <span class="coin-ticker">AVAX</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$36.85</span>
+                  <span class="chip-bull mt-0.5">+5.21%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">5</span>
+                <img src="./assets/images/coin/op.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Optimism" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Optimism</span>
+                  <span class="coin-ticker">OP</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$2.34</span>
+                  <span class="chip-bull mt-0.5">+4.88%</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Top losers -->
+        <section class="col-span-12 xl:col-span-4 dash-panel p-4 md:p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="dash-icon-chip is-danger"><i class="ph ph-trend-down"></i></span>
+              <div>
+                <h2 class="dash-title">Top Losers</h2>
+                <p class="dash-subtitle">Weakest 24h performers</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="mt-3 flex-1 divide-y divide-border-subtle">
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">1</span>
+                <img src="./assets/images/coin/apt.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Aptos" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Aptos</span>
+                  <span class="coin-ticker">APT</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$7.62</span>
+                  <span class="chip-bear mt-0.5">−9.12%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">2</span>
+                <img src="./assets/images/coin/fil.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Filecoin" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Filecoin</span>
+                  <span class="coin-ticker">FIL</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$4.18</span>
+                  <span class="chip-bear mt-0.5">−6.45%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">3</span>
+                <img src="./assets/images/coin/xrp.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="XRP" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Ripple</span>
+                  <span class="coin-ticker">XRP</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$0.6140</span>
+                  <span class="chip-bear mt-0.5">−5.70%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">4</span>
+                <img src="./assets/images/coin/arb.jpg" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Arbitrum" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Arbitrum</span>
+                  <span class="coin-ticker">ARB</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$0.9840</span>
+                  <span class="chip-bear mt-0.5">−5.03%</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class='flex items-center gap-3 py-2.5'>
+                <span class="rank-badge">5</span>
+                <img src="./assets/images/coin/ada.png" alt="" width="36" height="36" loading="lazy"
+                  class="coin-mark coin-mark-sm" title="Cardano" />
+                <span class="flex-1 min-w-0">
+                  <span class="coin-name block">Cardano</span>
+                  <span class="coin-ticker">ADA</span>
+                </span>
+                <span class="text-right">
+                  <span class="num block text-[13px] font-semibold text-heading">$0.4820</span>
+                  <span class="chip-bear mt-0.5">−3.20%</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script defer src="index.js"></script>
+</body>
+
+</html>
